@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111827"><title>悟空 AI Sprite Studio</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#141c30;--line:#283550;--muted:#9aa8c2;--gold:#f4c76a;--cyan:#7dd3fc}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 80% -10%,#263455 0,transparent 60%),var(--bg);color:#eef3ff;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{padding:22px 16px 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#0b1020eF;backdrop-filter:blur(12px);z-index:3}
+.wrap{max-width:1050px;margin:auto}h1{font-size:22px;margin:0 0 4px}header p{margin:0;color:var(--muted);font-size:13px}
+main{max-width:1050px;margin:auto;padding:16px;display:grid;gap:14px}.panel{background:linear-gradient(145deg,#182239,#111a2c);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 10px 30px #0002}
+h2{font-size:16px;margin:0 0 12px}.muted{color:var(--muted)}.small{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:grid;gap:6px;margin:10px 0}label{font-size:13px;color:#c8d4e8}input,textarea,select{width:100%;background:#0c1426;color:#f3f6ff;border:1px solid #35435f;border-radius:10px;padding:11px;font:inherit}textarea{min-height:94px;resize:vertical}
+button,.filebtn{background:#263651;color:#f4f7ff;border:1px solid #415473;border-radius:10px;padding:10px 13px;font:600 13px inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+button.primary{background:linear-gradient(135deg,#d69d37,#f1c76f);border:0;color:#201707}button:disabled{opacity:.4;cursor:not-allowed}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.preview{min-height:240px;background:repeating-conic-gradient(#1c2940 0% 25%,#172238 0% 50%) 50%/24px 24px;border:1px dashed #455779;border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.preview img{max-width:100%;max-height:360px;object-fit:contain}.placeholder{text-align:center;color:#9aa8c2;padding:25px}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.pill{background:#202e47;border:1px solid #344866;border-radius:99px;padding:5px 9px;font-size:12px;color:#cbd8ec}
+.framegrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.frame{background:#0c1426;border:1px solid #2e3d59;border-radius:10px;overflow:hidden;min-width:0}.frame .thumb{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;background:repeating-conic-gradient(#1c2940 0% 25%,#172238 0% 50%) 50%/16px 16px}.frame img{width:100%;height:100%;object-fit:contain}.frame .meta{padding:6px;font-size:11px;color:#b7c4da;display:flex;justify-content:space-between;gap:4px}.frame input{padding:5px;font-size:11px;border-radius:0;border:0;border-top:1px solid #2e3d59}
+.notice{border-left:3px solid var(--gold);background:#30281766;padding:10px 12px;border-radius:8px;color:#f6dfae;font-size:13px}
+footer{text-align:center;padding:10px 16px 30px;color:#71809c;font-size:12px}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.framegrid{grid-template-columns:repeat(3,minmax(0,1fr))}header{padding-top:16px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>🐒 悟空 AI Sprite Studio</h1><p>手机端 2D 游戏序列帧工作台 · 角色母版 / 关键帧 / 精灵图导出</p></div></header>
+<main>
+<section class="panel">
+<h2>01 · 角色母版</h2>
+<div class="grid">
+<div><div class="field"><label>上传悟空原始立绘（建议透明 PNG）</label><input id="masterFile" type="file" accept="image/*"></div><div class="stats"><span class="pill">固定视角：侧面朝右</span><span class="pill">目标帧数：12</span><span class="pill">画风：锁定母版</span></div></div>
+<div class="preview" id="masterPreview"><div class="placeholder">上传母版后在这里预览<br>不会自动重绘或改变原图</div></div>
+</div>
+</section>
+<section class="panel">
+<h2>02 · 动作设定</h2>
+<div class="grid">
+<div class="field"><label>动作名称</label><input id="actionName" value="旋转横扫攻击"></div>
+<div class="field"><label>帧数</label><select id="frameCount"><option value="12" selected>12 帧（当前规格）</option></select></div>
+</div>
+<div class="field"><label>动作描述（可自行修改）</label><textarea id="prompt">严格使用上传的孙悟空母版作为唯一角色参考。保持原始高分辨率2D精细手绘/半厚涂Q版画风、三头身比例、棕色尖刺猴毛、金色云纹紧箍、黄色上衣、护腕、虎皮裙、深棕裤、金色靴子、C形尾巴和金箍棒的形状长度完全一致。纯侧面朝右，固定机位，脚底基线稳定。动作：蓄力压低重心 → 转身带动金箍棒 → 大范围水平横扫 → 收势。只改变骨骼姿势，不 redesign 角色；不得增加手脚、尾巴或武器，不得改变棍长、弯曲武器或裁切角色。</textarea></div>
+<div class="notice">AI 关键帧生成 / AI 补间尚未接入模型 API。此版本先提供母版管理、关键帧导入、帧预览与导出，不会把静态图片冒充成已生成的动画。</div>
+<div class="actions" style="margin-top:12px"><button class="primary" id="copyPrompt">复制动作提示词</button><button id="resetFrames">重置 12 帧槽位</button></div>
+</section>
+<section class="panel">
+<h2>03 · 导入关键帧</h2>
+<div class="field"><label>选择最多 12 张关键帧图片（按文件选择顺序排列）</label><input id="framesFile" type="file" accept="image/*" multiple></div>
+<p class="small">可以先导入 AI 生成的关键帧，也可以逐步补齐。空白帧会在导出时保留为空白，不会自动复制其他帧。</p>
+<div class="framegrid" id="frames"></div>
+</section>
+<section class="panel">
+<h2>04 · 动画预览</h2>
+<div class="grid">
+<div><div class="preview" id="playPreview"><div class="placeholder">导入至少一张关键帧后即可预览</div></div><div class="stats"><span class="pill" id="frameStatus">0 / 12 帧已导入</span><span class="pill" id="fpsStatus">8 FPS</span></div></div>
+<div><div class="field"><label>播放速度：<b id="fpsLabel">8 FPS</b></label><input id="fps" type="range" min="1" max="24" value="8"></div><div class="actions"><button class="primary" id="play">▶ 播放</button><button id="stop">停止</button></div><p class="small">预览仅播放已导入的帧；空帧自动跳过。</p></div>
+</div>
+</section>
+<section class="panel">
+<h2>05 · 导出游戏素材</h2>
+<div class="actions"><button class="primary" id="exportSheet">导出 Sprite Sheet PNG</button><button id="exportFrames">逐帧下载 PNG</button><button id="exportJson">导出动作配置 JSON</button></div>
+<p class="small">Sprite Sheet 按 4 列排列，单帧统一缩放到同一格，透明背景保留。建议正式入游戏前检查角色比例、脚底基线、双手握棍与尾巴连续性。</p>
+</section>
+</main>
+<footer>悟空 AI Sprite Studio · 手机浏览器本地处理 · 图片不会上传到服务器</footer>
+<script>
+const $=id=>document.getElementById(id);let master=null,frames=Array(12).fill(null),urls=[],timer=null,playing=false,playIndex=0;
+function loadImage(file){return new Promise((resolve,reject)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>resolve({img:im,url:u,name:file.name});im.onerror=reject;im.src=u})}
+$('masterFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;master=await loadImage(f);$('masterPreview').innerHTML='';const im=master.img;im.style.maxWidth='100%';im.style.maxHeight='360px';$('masterPreview').append(im)});
+function drawFrames(){const root=$('frames');root.innerHTML='';frames.forEach((f,i)=>{const el=document.createElement('div');el.className='frame';const thumb=document.createElement('div');thumb.className='thumb';if(f){const im=document.createElement('img');im.src=f.url;thumb.append(im)}else{thumb.innerHTML='<span class="small">空帧</span>'}const meta=document.createElement('div');meta.className='meta';meta.innerHTML='<span>帧 '+String(i+1).padStart(2,'0')+'</span><span>'+(f?'已导入':'待补')+'</span>';el.append(thumb,meta);if(f){const b=document.createElement('button');b.textContent='移除';b.style.width='100%';b.style.borderRadius='0';b.onclick=()=>{URL.revokeObjectURL(f.url);frames[i]=null;drawFrames();updateStatus()};el.append(b)}root.append(el)});updateStatus()}
+function updateStatus(){const n=frames.filter(Boolean).length;$('frameStatus').textContent=n+' / 12 帧已导入'}
+$('framesFile').addEventListener('change',async e=>{const files=[...e.target.files].slice(0,12);for(const file of files){const slot=frames.findIndex(x=>!x);if(slot<0)break;frames[slot]=await loadImage(file)}drawFrames();e.target.value=''});
+$('resetFrames').onclick=()=>{frames.forEach(f=>f&&URL.revokeObjectURL(f.url));frames=Array(12).fill(null);drawFrames();stop()};
+$('copyPrompt').onclick=async()=>{try{await navigator.clipboard.writeText($('prompt').value);$('copyPrompt').textContent='已复制提示词'}catch(e){$('prompt').select();document.execCommand('copy');$('copyPrompt').textContent='已复制提示词'}};
+$('fps').oninput=()=>{$('fpsLabel').textContent=$('fps').value+' FPS';$('fpsStatus').textContent=$('fps').value+' FPS';if(playing)start()};
+function showFrame(i){const f=frames[i];$('playPreview').innerHTML='';if(!f){$('playPreview').innerHTML='<div class="placeholder">当前帧为空</div>';return}const im=document.createElement('img');im.src=f.url;$('playPreview').append(im)}
+function start(){stop();const valid=frames.map((f,i)=>f?i:-1).filter(i=>i>=0);if(!valid.length)return;playing=true;let p=0;showFrame(valid[p]);timer=setInterval(()=>{p=(p+1)%valid.length;showFrame(valid[p])},1000/Number($('fps').value));$('play').textContent='播放中…'}
+function stop(){if(timer)clearInterval(timer);timer=null;playing=false;$('play').textContent='▶ 播放'}
+$('play').onclick=start;$('stop').onclick=stop;
+function download(blob,name){const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1500)}
+function canvasForSheet(){const valid=frames.filter(Boolean);if(!valid.length){alert('请先导入关键帧');return null}const cell=512,cols=4,rows=3,c=document.createElement('canvas');c.width=cell*cols;c.height=cell*rows;const ctx=c.getContext('2d');frames.forEach((f,i)=>{if(!f)return;const im=f.img,scale=Math.min((cell-24)/im.width,(cell-24)/im.height),w=im.width*scale,h=im.height*scale,x=(i%cols)*cell+(cell-w)/2,y=Math.floor(i/cols)*cell+(cell-h)/2;ctx.drawImage(im,x,y,w,h)});return c}
+$('exportSheet').onclick=()=>{const c=canvasForSheet();if(c)c.toBlob(b=>download(b,($('actionName').value||'action')+'_spritesheet.png'))};
+$('exportFrames').onclick=()=>{const valid=frames.map((f,i)=>({f,i})).filter(x=>x.f);if(!valid.length){alert('请先导入关键帧');return}valid.forEach(({f,i})=>{const c=document.createElement('canvas');c.width=f.img.naturalWidth;c.height=f.img.naturalHeight;c.getContext('2d').drawImage(f.img,0,0);c.toBlob(b=>download(b,($('actionName').value||'action')+'_frame_'+String(i+1).padStart(2,'0')+'.png'))})};
+$('exportJson').onclick=()=>{const data={project:'悟空 AI Sprite Studio',action:$('actionName').value,frameCount:12,fps:Number($('fps').value),view:'严格侧面朝右',styleLock:true,masterImage:master?.name||null,frames:frames.map((f,i)=>({index:i+1,filename:f?.name||null,loaded:!!f})),prompt:$('prompt').value,aiGeneration:'未接入模型 API'};download(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}), 'goku_animation_config.json')};
+drawFrames();
+</script>
+</body></html>
