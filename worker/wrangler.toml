@@ -1,0 +1,7 @@
+name = "goku-ai-sprite-api"
+main = "src/index.js"
+compatibility_date = "2026-12-23"
+
+[vars]
+APP_ORIGIN = "https://liuchaojiang8825.github.io"
+# Set AI_PROVIDER_URL in the Cloudflare dashboard after choosing a compatible image-edit API.
